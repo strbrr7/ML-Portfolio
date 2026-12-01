@@ -204,7 +204,7 @@ Compare classical regression models on two tasks with different structure:
 | --- | --- |
 | `Portfolio_Regression_Voinalovych.ipynb` | Regression models, tuning and validation on two datasets |
 
-**Data:** Boston Housing is loaded from the original [CMU StatLib](http://lib.stat.cmu.edu/datasets/boston) source. Google stock prices: Kaggle (`Google_Stock_Price_Train.csv` and `Google_Stock_Price_Test.csv`, put into a `gooogle-stock-price/` folder next to the notebook).
+**Data:** Boston Housing is loaded from the original [CMU StatLib](http://lib.stat.cmu.edu/datasets/boston) source. Google stock prices: [Kaggle dataset](https://www.kaggle.com/datasets/rahulsah06/gooogle-stock-price) (`Google_Stock_Price_Train.csv` and `Google_Stock_Price_Test.csv`, put into a `gooogle-stock-price/` folder next to the notebook).
 
 ---
 
