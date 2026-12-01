@@ -6,6 +6,13 @@ This repository consolidates end-to-end coursework and applied ML projects: from
 
 ---
 
+## Featured Project
+
+**[Regression with scikit-learn: House Prices and Stock Prices](./06_Regression_House_and_Stock_Prices/Portfolio_Regression_Voinalovych.ipynb)**  
+Linear, Ridge, Polynomial and Polynomial + Ridge models on two tasks: Boston Housing (nonlinear, best model R² 0.82) and Google stock prices (almost linear, R² 0.97, MAPE 0.6%). Hyperparameters tuned with `GridSearchCV`, `KFold` for tabular data and `TimeSeriesSplit` for the time series, plus learning curves and overfitting analysis.
+
+---
+
 ## Tech Stack
 
 Python
@@ -30,6 +37,7 @@ Additional tools used across notebooks: **LightGBM**, **Hyperopt**, **imbalanced
 ├── 03_Linear_and_Logistic_Regression/
 ├── 04_Tree_Based_Models_and_Boosting/
 ├── 05_Advanced_ML_and_Clustering/
+├── 06_Regression_House_and_Stock_Prices/
 ├── process_bank_churn.py          # Shared preprocessing for bank churn experiments
 ├── kaggle_1.png / kaggle3.png / kaggle_leader.png
 └── README.md
@@ -169,6 +177,37 @@ Improve bank customer churn prediction beyond linear baselines using interpretab
 
 ---
 
+### 06 — Regression: House Prices and Stock Prices
+
+**Business Goal & Context**  
+Compare classical regression models on two tasks with different structure:
+
+- **Boston Housing** — predict the median house price in a district from 13 socio-economic features
+- **Google Stock Price** — predict the next day's opening price from today's prices and trading volume
+
+**Applied Methods & Algorithms**
+
+- Linear Regression (with and without intercept), Ridge with different `alpha`, Polynomial Regression, Polynomial + Ridge
+- `Pipeline` with `PolynomialFeatures` and `StandardScaler`, scaler fitted on the training set only
+- `GridSearchCV` with `KFold` for tabular data and `TimeSeriesSplit` for the time series (no shuffling, no look-ahead)
+- Metrics: R², RMSE, MAE, MAPE; learning curves and overfitting diagnostics
+
+**Results**
+
+- Boston Housing: the relation is nonlinear, so degree-2 polynomial features with Ridge improve R² from 0.75 to 0.82
+- Google Stock: tomorrow's opening price depends almost linearly on today's prices, so a simple linear model is enough (R² 0.97, MAPE 0.6%)
+- High-degree polynomials overfit once the number of features approaches the number of rows
+
+**Notebooks**
+
+| Notebook | Focus |
+| --- | --- |
+| `Portfolio_Regression_Voinalovych.ipynb` | Regression models, tuning and validation on two datasets |
+
+**Data:** Boston Housing is loaded from the original [CMU StatLib](http://lib.stat.cmu.edu/datasets/boston) source. Google stock prices: Kaggle (`Google_Stock_Price_Train.csv` and `Google_Stock_Price_Test.csv`, put into a `gooogle-stock-price/` folder next to the notebook).
+
+---
+
 ## Key Skills Demonstrated
 
 - End-to-end ML workflow: data loading → EDA → preprocessing → modeling → evaluation → iteration
@@ -187,7 +226,7 @@ Improve bank customer churn prediction beyond linear baselines using interpretab
 ## How to Navigate
 
 1. Start with **01** and **02** if you want the analytical / math foundation.
-2. Follow **03 → 04 → 05** for a progressive ML path on increasingly complex problems (especially the bank churn track).
+2. Follow **03 → 04 → 05 → 06** for a progressive ML path on increasingly complex problems (especially the bank churn track).
 3. Open notebooks in Jupyter / VS Code / Google Colab. For churn notebooks that import `process_bank_churn`, keep the project root on `PYTHONPATH` or run with the repository root as the working directory.
 
 ---
