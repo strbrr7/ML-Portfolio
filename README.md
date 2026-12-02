@@ -38,6 +38,7 @@ Additional tools used across notebooks: **LightGBM**, **Hyperopt**, **imbalanced
 ├── 04_Tree_Based_Models_and_Boosting/
 ├── 05_Advanced_ML_and_Clustering/
 ├── 06_Regression_House_and_Stock_Prices/
+├── 07_Bank_Marketing_Classification/
 ├── process_bank_churn.py          # Shared preprocessing for bank churn experiments
 ├── kaggle_1.png / kaggle3.png / kaggle_leader.png
 └── README.md
@@ -208,6 +209,36 @@ Compare classical regression models on two tasks with different structure:
 
 ---
 
+### 07 — Bank Marketing: Term Deposit Classification
+
+**Business Goal & Context**  
+Predict whether a bank client will subscribe to a term deposit after a marketing call, so the bank can call the clients most likely to say yes. The data has ~41k calls with a 89/11 class imbalance.
+
+**Applied Methods & Algorithms**
+
+- EDA with hypothesis checks for every feature; `unknown` values treated as a separate category where they carry signal
+- Leakage control: `duration` is removed (known only after the call); IQR bounds, month grouping by conversion, mode imputation, scaling and one-hot encoding are fitted on the training set only, inside `Pipeline` + `ColumnTransformer`
+- Logistic Regression (with `class_weight='balanced'`), kNN, Decision Tree, XGBoost with `scale_pos_weight`; scaling only for the linear and distance-based models
+- XGBoost tuning with `RandomizedSearchCV` and **Hyperopt** (TPE), `StratifiedKFold` cross-validation on the whole pipeline
+- Threshold selection by F1, feature importance, **SHAP**, error analysis (FN / FP profiles), final evaluation on a held-out test set
+
+**Results**
+
+- Best model: XGBoost (Hyperopt), threshold 0.611 — test ROC-AUC 0.798, recall 0.57, precision 0.43 for the positive class
+- About 4 in 10 calls from the model's list succeed, compared with 1 in 9 without the model
+- Most important drivers: interest rate (`euribor3m`), previous contact and its outcome, contact type, seasonality
+- With `duration` the ROC-AUC would be 0.94, which shows how strong the leakage would be
+
+**Notebooks**
+
+| Notebook | Focus |
+| --- | --- |
+| `Bank_Marketing_Term_Deposit.ipynb` | Leakage-safe preprocessing, model comparison, tuning, SHAP and error analysis (notebook in Ukrainian) |
+
+**Data:** [Bank Marketing, Kaggle](https://www.kaggle.com/datasets/sahistapatel96/bankadditionalfullcsv) (`bank-additional-full.csv`).
+
+---
+
 ## Key Skills Demonstrated
 
 - End-to-end ML workflow: data loading → EDA → preprocessing → modeling → evaluation → iteration
@@ -226,7 +257,7 @@ Compare classical regression models on two tasks with different structure:
 ## How to Navigate
 
 1. Start with **01** and **02** if you want the analytical / math foundation.
-2. Follow **03 → 04 → 05 → 06** for a progressive ML path on increasingly complex problems (especially the bank churn track).
+2. Follow **03 → 04 → 05 → 06 → 07** for a progressive ML path on increasingly complex problems (especially the bank churn track).
 3. Open notebooks in Jupyter / VS Code / Google Colab. For churn notebooks that import `process_bank_churn`, keep the project root on `PYTHONPATH` or run with the repository root as the working directory.
 
 ---
